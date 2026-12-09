@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Revisão Final Informática</title>
+<meta name="claude:search" content="Site de revisão para a prova final do curso técnico em Informática, com um resumo por disciplina: Arquitetura de Hardware, Sistemas Operacionais, Banco de Dados I e II, Manutenção e Suporte e Redes. Escolha a matéria na barra superior e marque as que já revisou. Também chamado de resumo de estudo ou guia de revisão.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: cabeçalho fixo com abas por matéria; uma matéria por vez, em colunas de cartões. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --fg:#14202b; --muted:#5a6b7b; --line:#d6dee6;
+  --accent:#0a6c8c; --accent-soft:#dff0f6; --code-bg:#eaf0f5; --ok:#1f7a4d;
+  --font-d:"Space Grotesk",system-ui,sans-serif; --font-b:Inter,system-ui,sans-serif; --font-m:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a24; --surface:#16242f; --fg:#e6edf3; --muted:#9db0c0; --line:#2a3d4d;
+  --accent:#5cc3e0; --accent-soft:#17384a; --code-bg:#0c151d; --ok:#5fd09a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a24; --surface:#16242f; --fg:#e6edf3; --muted:#9db0c0; --line:#2a3d4d;
+  --accent:#5cc3e0; --accent-soft:#17384a; --code-bg:#0c151d; --ok:#5fd09a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--font-b);padding-block:0 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:60rem;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding-block:1rem .6rem;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+h1{font:700 1.5rem/1.2 var(--font-d);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.85rem;margin:.15rem 0 0}
+.progress{font:500 .8rem var(--font-m);color:var(--muted)}
+nav{display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 0 .3rem;scrollbar-width:thin}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--surface);
+  padding:.4rem .8rem;border-radius:.4rem;font-size:.9rem;font-weight:500;display:flex;gap:.45rem;align-items:center}
+nav a:hover{border-color:var(--accent)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav a .dot{width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid currentColor}
+nav a.done .dot{background:var(--ok);border-color:var(--ok)}
+nav a[aria-current="page"].done .dot{background:var(--bg);border-color:var(--bg)}
+section.mat{padding-top:1.6rem}
+section.mat[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+h2{font:700 1.9rem/1.15 var(--font-d);margin:0;text-wrap:balance}
+.lead{color:var(--muted);max-width:42rem;margin:.4rem 0 0}
+button.mark{font:500 .85rem var(--font-b);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .8rem;cursor:pointer}
+button.mark[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;min-width:0}
+.card.wide{grid-column:1/-1}
+h3{font:700 .8rem var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.3rem 0;padding-left:1.2rem}
+.card li{margin:.25rem 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .75rem var(--font-b);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:var(--font-m);font-size:.85rem;background:var(--code-bg);border-radius:.3rem}
+code{padding:.1rem .35rem}
+pre{padding:.8rem 1rem;overflow-x:auto;margin:.5rem 0 0;line-height:1.5}
+pre code{padding:0;background:none}
+.tip{background:var(--accent-soft);border-radius:.4rem;padding:.7rem .9rem;margin-top:.6rem;font-size:.93rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.8rem}
+@media (max-width:520px){h2{font-size:1.5rem}h1{font-size:1.25rem}}
+@media (prefers-reduced-motion:no-preference){section.mat{animation:in .2s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div><h1>Revisão Final Informática</h1>
+    <p class="sub">ECIT Engenheira Marcia Guedes Alcoforado de Carvalho · Prof. Jonas Nunes Porpino</p></div>
+    <div class="progress" id="prog" aria-live="polite"></div>
+  </div>
+  <nav id="tabs" aria-label="Matérias"></nav>
+</header>
+
+<main>
+<section class="mat" id="hardware" data-title="Arquitetura de Hardware" hidden>
+  <div class="head"><div><h2>Arquitetura de Hardware</h2>
+  <p class="lead">O computador é formado por componentes internos, periféricos e memórias que trabalham juntos sob o comando da CPU.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>CPU</h3><p>Executa as instruções dos programas.</p><ul>
+      <li><b>Unidade de Controle:</b> busca, decodifica e coordena.</li>
+      <li><b>ULA:</b> operações aritméticas e lógicas.</li></ul></div>
+    <div class="card"><h3>Placa-mãe e fonte</h3><ul>
+      <li><b>Placa-mãe:</b> conecta todos os componentes por barramentos e chipset.</li>
+      <li><b>Fonte:</b> converte a energia da tomada para as tensões dos componentes.</li></ul></div>
+    <div class="card"><h3>Periféricos</h3><ul>
+      <li><b>Entrada:</b> teclado, mouse, scanner, microfone.</li>
+      <li><b>Saída:</b> monitor, impressora, caixa de som.</li>
+      <li><b>Entrada/saída:</b> pen drive, tela touch.</li></ul></div>
+    <div class="card wide"><h3>Memórias</h3><div class="tw"><table>
+      <tr><th>Memória</th><th>Tipo</th><th>Característica</th></tr>
+      <tr><td>Registradores e cache</td><td>Primária</td><td>Muito rápida, dentro ou junto da CPU; guarda os dados mais usados</td></tr>
+      <tr><td>RAM</td><td>Primária</td><td>Volátil: perde os dados ao desligar</td></tr>
+      <tr><td>ROM / BIOS</td><td>Primária</td><td>Não volátil, só leitura (inicialização)</td></tr>
+      <tr><td>HD e SSD</td><td>Secundária</td><td>Não volátil, grande capacidade, mais lenta</td></tr></table></div></div>
+    <div class="card"><h3>Instalação de hardware</h3><p>Desligar da tomada, usar pulseira antiestática, respeitar o encaixe (chanfros e setas), não forçar peças, fixar bem cooler e pasta térmica e conferir a compatibilidade.</p></div>
+    <div class="card"><h3>Liga, mas sem imagem</h3><ol>
+      <li>Checar cabos de vídeo e energia.</li><li>Testar outro monitor.</li><li>Reencaixar memória e placa de vídeo.</li><li>Ouvir os bipes da BIOS (POST).</li></ol></div>
+  </div>
+</section>
+
+<section class="mat" id="so" data-title="Sistemas Operacionais" hidden>
+  <div class="head"><div><h2>Sistemas Operacionais</h2>
+  <p class="lead">O sistema operacional (SO) gerencia os recursos de hardware e faz a ponte entre usuário, programas e máquina.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Classificação</h3><p>Monousuário ou multiusuário, monotarefa ou multitarefa; de desktop, servidor ou móvel.</p></div>
+    <div class="card"><h3>Proprietário × livre</h3><ul>
+      <li><b>Proprietário:</b> código fechado, licença restrita (Windows, macOS).</li>
+      <li><b>Livre:</b> código aberto, pode ser estudado, alterado e distribuído (Linux).</li></ul></div>
+    <div class="card"><h3>x86 × x64</h3><p>32 bits endereçam no máximo 4 GB de RAM. 64 bits endereçam bem mais e rodam programas de 32 e 64 bits.</p></div>
+    <div class="card"><h3>Gerenciador de Tarefas</h3><p>No Windows: <code>Ctrl + Shift + Esc</code>. Mostra processos e uso de CPU, memória e disco, e encerra programas travados.</p>
+      <p><b>MS-DOS:</b> SO antigo, em modo texto, por linha de comando.</p></div>
+    <div class="card wide"><h3>Estrutura de arquivos no Linux</h3><div class="tw"><table>
+      <tr><th>Diretório</th><th>Conteúdo</th></tr>
+      <tr><td><code>/home</code></td><td>Arquivos pessoais dos usuários</td></tr>
+      <tr><td><code>/bin</code></td><td>Comandos básicos</td></tr>
+      <tr><td><code>/boot</code></td><td>Arquivos de inicialização</td></tr>
+      <tr><td><code>/dev</code></td><td>Dispositivos</td></tr></table></div>
+      <p>No Windows, os arquivos ficam em unidades (<code>C:\</code>) com pastas.</p></div>
+    <div class="card"><h3>Drivers e atualização</h3><p>O driver permite ao SO se comunicar com o dispositivo; sem driver compatível, o hardware não funciona. Atualizar corrige falhas e vulnerabilidades e melhora desempenho e compatibilidade.</p></div>
+    <div class="card"><h3>Backup e segurança</h3><ul>
+      <li><b>Backup:</b> cópia de segurança para restaurar os dados.</li>
+      <li><b>Segurança:</b> contas e permissões, senhas fortes, antivírus, firewall, bloqueio de tela.</li></ul></div>
+  </div>
+</section>
+
+<section class="mat" id="bd1" data-title="Banco de Dados I" hidden>
+  <div class="head"><div><h2>Banco de Dados I</h2>
+  <p class="lead">Banco de dados é um conjunto organizado de dados relacionados. O SGBD (MySQL, Oracle, PostgreSQL) é o software que cria, mantém e dá acesso a eles.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Modelagem</h3><ul>
+      <li><b>Conceitual:</b> entidades, atributos e relacionamentos (diagrama ER); independe do SGBD.</li>
+      <li><b>Lógico:</b> tabelas, chaves e tipos (modelo relacional).</li>
+      <li><b>Físico:</b> implementação no SGBD, com SQL.</li></ul></div>
+    <div class="card"><h3>Modelo relacional</h3><p>Dados em tabelas: linhas são registros, colunas são campos.</p><ul>
+      <li><b>Chave primária:</b> identifica cada registro de forma única.</li>
+      <li><b>Chave estrangeira:</b> liga uma tabela a outra.</li></ul></div>
+    <div class="card"><h3>Normalização</h3><p>Reduz a redundância e evita anomalias. A <b>1FN</b> exige valores atômicos, sem campos múltiplos nem grupos repetidos.</p>
+      <div class="tip">Viola a 1FN: um campo <i>telefones</i> com “9999-1111, 8888-2222” na mesma célula.</div></div>
+    <div class="card"><h3>Comandos SQL</h3><div class="tw"><table>
+      <tr><td><code>CREATE TABLE</code></td><td>criar tabela</td></tr>
+      <tr><td><code>INSERT INTO</code></td><td>inserir registros</td></tr>
+      <tr><td><code>SELECT</code></td><td>consultar dados</td></tr>
+      <tr><td><code>UPDATE</code></td><td>alterar registros</td></tr>
+      <tr><td><code>DELETE</code></td><td>excluir registros</td></tr></table></div></div>
+    <div class="card wide"><h3>Exemplos</h3>
+<pre><code>CREATE TABLE ALUNO (matricula INT PRIMARY KEY, nome VARCHAR(80), data_nascimento DATE);
+
+SELECT nome FROM ALUNO WHERE turma = 'B' ORDER BY nome;</code></pre></div>
+  </div>
+</section>
+
+<section class="mat" id="manut" data-title="Manutenção e Suporte" hidden>
+  <div class="head"><div><h2>Manutenção e Suporte em Informática</h2>
+  <p class="lead">O técnico segue um processo que vai do diagnóstico à solução do problema, em hardware e em software.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Preventiva × corretiva</h3><ul>
+      <li><b>Preventiva:</b> evita a falha (limpeza interna, troca de pasta térmica, atualização de drivers).</li>
+      <li><b>Corretiva:</b> conserta depois da falha (troca de fonte, formatação, reparo).</li></ul></div>
+    <div class="card"><h3>Materiais</h3><ul>
+      <li><b>Pasta térmica:</b> melhora a transferência de calor entre processador e cooler.</li>
+      <li><b>Álcool isopropílico:</b> limpa contatos e remove resíduos.</li></ul></div>
+    <div class="card"><h3>Cuidados do técnico</h3><p>Desligar e tirar da tomada, usar pulseira antiestática e ferramentas adequadas, segurar placas pelas bordas, organizar parafusos e não forçar encaixes.</p></div>
+    <div class="card"><h3>Conceitos</h3><ul>
+      <li><b>BIOS/Setup:</b> configura o hardware básico e inicia o computador; define a ordem de boot.</li>
+      <li><b>Unidade bootável:</b> pendrive com o instalador do sistema.</li>
+      <li><b>Particionamento:</b> divide o disco em áreas lógicas independentes.</li>
+      <li><b>Imagem de disco:</b> cópia completa do disco ou sistema, para restaurar ou clonar.</li></ul></div>
+    <div class="card"><h3>Instalar um SO por pendrive</h3><ol>
+      <li>Criar o pendrive bootável.</li><li>Entrar na BIOS/Setup e definir o boot pelo pendrive.</li><li>Iniciar o instalador.</li>
+      <li>Particionar e formatar o disco.</li><li>Concluir a instalação e configurar o sistema.</li><li>Instalar drivers e atualizações.</li></ol></div>
+    <div class="card"><h3>Reinicia sozinho</h3><div class="tw"><table>
+      <tr><th>Causa provável</th><th>Como investigar</th></tr>
+      <tr><td>Superaquecimento</td><td>Ver temperatura, limpar, trocar pasta térmica</td></tr>
+      <tr><td>Fonte defeituosa</td><td>Multímetro ou fonte substituta</td></tr>
+      <tr><td>Memória com defeito</td><td>Teste de RAM</td></tr>
+      <tr><td>Vírus ou driver</td><td>Modo seguro e logs do sistema</td></tr></table></div></div>
+  </div>
+</section>
+
+<section class="mat" id="redes" data-title="Redes e Conectividade" hidden>
+  <div class="head"><div><h2>Redes e Conectividade</h2>
+  <p class="lead">Rede é um conjunto de dispositivos interligados que compartilham dados e recursos.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Por alcance</h3><ul>
+      <li><b>PAN:</b> pessoal.</li><li><b>LAN:</b> local, como casa ou escola.</li><li><b>MAN:</b> cidade.</li><li><b>WAN:</b> grandes distâncias; a internet é a maior.</li></ul></div>
+    <div class="card"><h3>Topologias</h3><p><b>Estrela:</b> todos ligados a um ponto central, como um switch. Também existem barramento (cabo único), anel e malha.</p></div>
+    <div class="card"><h3>Cabeamento</h3><p>Par trançado com conector <b>RJ45</b> (padrões T568A/B), fibra óptica e wireless.</p></div>
+    <div class="card"><h3>Switch × roteador</h3><ul>
+      <li><b>Switch:</b> liga dispositivos da mesma rede e encaminha pelo <b>MAC</b>.</li>
+      <li><b>Roteador:</b> liga redes diferentes e encaminha pelo <b>IP</b>.</li></ul></div>
+    <div class="card wide"><h3>Modelo OSI (7 camadas)</h3><div class="tw"><table>
+      <tr><th>#</th><th>Camada</th><th>Função</th></tr>
+      <tr><td>7</td><td>Aplicação</td><td>Serviços ao usuário (HTTP, SMTP)</td></tr>
+      <tr><td>6</td><td>Apresentação</td><td>Formato, compressão, criptografia</td></tr>
+      <tr><td>5</td><td>Sessão</td><td>Abre e encerra a comunicação</td></tr>
+      <tr><td>4</td><td>Transporte</td><td>TCP/UDP, entrega confiável</td></tr>
+      <tr><td>3</td><td>Rede</td><td>Endereços IP e roteamento</td></tr>
+      <tr><td>2</td><td>Enlace</td><td>Quadros e endereço MAC</td></tr>
+      <tr><td>1</td><td>Física</td><td>Bits no meio físico</td></tr></table></div></div>
+    <div class="card"><h3>Protocolos</h3><ul>
+      <li><b>DHCP:</b> distribui IPs automaticamente.</li><li><b>DNS:</b> traduz nomes em IPs.</li>
+      <li><b>HTTP/HTTPS:</b> web. <b>FTP:</b> arquivos. <b>SMTP:</b> e-mail.</li></ul></div>
+    <div class="card"><h3>Diagnóstico</h3><ul>
+      <li><code>ping</code>: testa a conexão.</li><li><code>ipconfig</code>: IP, máscara e gateway.</li>
+      <li><code>traceroute</code>: mostra o caminho e onde falha.</li><li>Wireshark e tcpdump: captura de pacotes.</li></ul></div>
+    <div class="card"><h3>Crimpagem</h3><ol><li>Desencapar o cabo.</li><li>Organizar os pares no padrão T568A/B.</li><li>Cortar nivelado.</li><li>Inserir no RJ45.</li><li>Crimpar com o alicate.</li><li>Testar com o testador de cabos.</li></ol></div>
+    <div class="card"><h3>Conectado, mas sem internet</h3><ol><li><code>ipconfig</code></li><li>Ping no gateway</li><li>Ping num IP externo (ex.: 8.8.8.8)</li><li>Ping num nome de domínio (testa o DNS)</li><li><code>traceroute</code></li></ol></div>
+  </div>
+</section>
+
+<section class="mat" id="bd2" data-title="Banco de Dados II" hidden>
+  <div class="head"><div><h2>Banco de Dados II</h2>
+  <p class="lead">Aprofunda o projeto, a manipulação, a otimização e a segurança de bancos de dados relacionais.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Chaves e integridade</h3><p>A chave primária identifica o registro. A <b>chave estrangeira</b> referencia a chave primária de outra tabela e mantém a integridade referencial.</p></div>
+    <div class="card"><h3>Normalização</h3><ul>
+      <li><b>1FN:</b> valores atômicos.</li>
+      <li><b>2FN:</b> está na 1FN e não tem dependência parcial da chave primária.</li></ul></div>
+    <div class="card"><h3>DDL × DML</h3><ul>
+      <li><b>DDL</b> define a estrutura: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>.</li>
+      <li><b>DML</b> manipula os dados: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</li></ul></div>
+    <div class="card"><h3>Transações e JOIN</h3><ul>
+      <li><code>COMMIT</code> confirma e grava; <code>ROLLBACK</code> desfaz.</li>
+      <li><code>JOIN</code> combina linhas de duas ou mais tabelas por uma condição.</li></ul></div>
+    <div class="card"><h3>Índices</h3><p>Aceleram consultas. Em excesso, deixam <code>INSERT</code>, <code>UPDATE</code> e <code>DELETE</code> mais lentos e ocupam espaço.</p></div>
+    <div class="card"><h3>Segurança e recuperação</h3><ul>
+      <li><b>Segurança:</b> acesso por usuário e permissões, criptografia, auditoria.</li>
+      <li><b>Recuperação:</b> backups periódicos, logs de transação, replicação.</li></ul></div>
+    <div class="card wide"><h3>Exemplos</h3>
+<pre><code>UPDATE PRODUTO SET preco = preco * 1.10 WHERE id = 5;
+
+DELETE FROM PRODUTO WHERE preco &lt; 2;
+
+SELECT p.nome, c.nome
+FROM PRODUTO p JOIN CATEGORIA c ON p.id_categoria = c.id;</code></pre></div>
+  </div>
+</section>
+</main>
+<footer>Marque cada matéria como revisada; o progresso fica salvo neste navegador.</footer>
+</div>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.mat'));
+  var tabs=document.getElementById('tabs'), prog=document.getElementById('prog');
+  var done={};
+  try{done=JSON.parse(localStorage.getItem('revisao-done')||'{}')||{}}catch(e){done={}}
+  function save(){try{localStorage.setItem('revisao-done',JSON.stringify(done))}catch(e){}}
+  secs.forEach(function(s){
+    var a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;
+    a.innerHTML='<span class="dot"></span>'+s.dataset.title;tabs.appendChild(a);
+    var b=document.createElement('button');b.type='button';b.className='mark';b.id='mark-'+s.id;
+    b.addEventListener('click',function(){done[s.id]=!done[s.id];save();render()});
+    s.querySelector('.head').appendChild(b);
+  });
+  function render(){
+    var id=(location.hash||'').slice(1);
+    if(!secs.some(function(s){return s.id===id}))id=secs[0].id;
+    var n=0;
+    secs.forEach(function(s){
+      s.hidden=s.id!==id;
+      var b=document.getElementById('mark-'+s.id);
+      b.setAttribute('aria-pressed',done[s.id]?'true':'false');
+      b.textContent=done[s.id]?'Revisada ✓':'Marcar como revisada';
+      if(done[s.id])n++;
+    });
+    [].forEach.call(tabs.children,function(a){
+      var cur=a.dataset.id===id;
+      if(cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      a.classList.toggle('done',!!done[a.dataset.id]);
+      if(cur&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
+    });
+    prog.textContent=n+' de '+secs.length+' revisadas';
+  }
+  window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
+  render();
+})();
+</script>
+
+</body></html>
